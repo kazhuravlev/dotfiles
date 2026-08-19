@@ -214,8 +214,9 @@ function r --wraps restic --description "restic (B2 S3) with secrets from 1Passw
     set -lx AWS_DEFAULT_REGION         (__op_field "RESTIC_S3_REGION"            $item)
     set -lx AWS_ENDPOINT_URL           (__op_field "RESTIC_S3_ENDPOINT"          $item)
     set -lx RESTIC_AWS_ASSUME_ROLE_TTL "1h"
+    set -lx AWS_DEFAULT_REGION    "us-east-1"
 
-    command restic $argv
+    command restic --option s3.bucket-lookup=path $argv
 end
 
 function rbackup --description "Restic backup with tags"
@@ -294,4 +295,3 @@ function rbackup --description "Restic backup with tags"
     --tag macos \
     --tag $host
 end
-
