@@ -3,145 +3,297 @@ tap "d12frosted/emacs-plus"
 tap "datawire/blackbird"
 tap "dbcli/tap"
 tap "deviceinsight/packages"
-tap "dldash/core"
+tap "dldash/core", trusted: true
 tap "ekvedaras/cask"
-tap "int128/kubelogin"
-tap "k0sproject/tap"
-tap "kazhuravlev/git-tools"
-tap "kazhuravlev/glinet"
-tap "kazhuravlev/repo-manager"
-tap "kazhuravlev/toolset"
+tap "int128/kubelogin", trusted: true
+tap "k0sproject/tap", trusted: true
+tap "kazhuravlev/git-tools", trusted: true
+tap "kazhuravlev/glinet", trusted: true
+tap "kazhuravlev/repo-manager", trusted: true
+tap "kazhuravlev/toolset", trusted: true
 tap "railwaycat/emacsmacport"
-tap "sambadevi/powerlevel9k"
-brew "openssl@3"
+tap "sambadevi/powerlevel9k", trusted: true
+tap "siderolabs/tap"
+tap "txn2/tap"
+# Simple, modern, secure file encryption
+brew "age"
+# Zstandard is a real-time compression algorithm
 brew "zstd"
-brew "tree"
-brew "ansible"
-brew "webp"
-brew "argocd"
-brew "aws-iam-authenticator"
-brew "awscli"
-brew "bat"
-brew "boost"
-brew "buf"
-brew "glib"
-brew "chezmoi"
-brew "cloc"
-brew "cmake"
-brew "coreutils"
-brew "crane"
-brew "d2"
-brew "dive"
-brew "docker-completion"
-brew "docker", link: false
-brew "docker-credential-helper"
-brew "doctl"
-brew "dua-cli"
-brew "entr"
-brew "eza"
-brew "folly"
-brew "fizz"
-brew "wangle"
-brew "fbthrift"
-brew "fb303"
-brew "fd"
-brew "ffmpeg"
-brew "fish"
-brew "fzf"
-brew "libavif"
-brew "gd"
-brew "gdk-pixbuf"
-brew "gh"
-brew "harfbuzz"
-brew "openjpeg"
-brew "leptonica"
-brew "pango"
-brew "tesseract"
-brew "ghostscript"
-brew "git"
-brew "git-filter-repo"
-brew "git-lfs"
-brew "gitup", link: false
-brew "glab"
-brew "glances"
-brew "gnutls"
-brew "go"
-brew "pkgconf"
-brew "gobject-introspection"
-brew "goreleaser"
-brew "gpgme"
-brew "librsvg"
-brew "graphviz"
-brew "grep"
-brew "helm@3"
-brew "helmfile"
-brew "htop"
-brew "httpie"
-brew "libheif"
-brew "imagemagick"
-brew "iperf3"
-brew "iredis"
-brew "jq"
-brew "k6"
-brew "k9s"
-brew "kafkactl"
-brew "kubernetes-cli"
-brew "kubectx"
-brew "libass"
-brew "libgccjit"
-brew "libpq"
-brew "librdkafka"
-brew "libvterm"
-brew "midnight-commander"
-brew "node"
-brew "mongosh"
-brew "neovim"
-brew "nmap"
-brew "openslide"
-brew "opentofu"
-brew "pgcli"
-brew "pipx"
-brew "pnpm"
-brew "poppler"
-brew "protobuf"
-brew "protoc-gen-go"
-brew "pwgen"
-brew "pyenv"
-brew "python-tabulate"
-brew "python@3.10"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
-brew "restic"
-brew "ripgrep"
-brew "rtk"
-brew "rust"
-brew "subversion"
-brew "telnet"
-brew "tmux"
-brew "transmission-cli"
-brew "vips"
-brew "wget"
-brew "yarn"
-brew "yq"
-brew "yt-dlp"
-brew "zoxide"
-brew "zsh"
-brew "dldash/core/docker-color-output"
+# AI pair programming in your terminal
+brew "aider"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Automate deployment, configuration, and upgrading
+brew "ansible"
+# GitOps Continuous Delivery for Kubernetes
+brew "argocd"
+# Use AWS IAM credentials to authenticate to Kubernetes
+brew "aws-iam-authenticator"
+# Official Amazon AWS command-line interface
+brew "awscli"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Collection of portable C++ source libraries
+brew "boost"
+# New way of working with Protocol Buffers
+brew "buf"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
+# Core application library for C
+brew "glib"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Statistics utility to count lines of code
+brew "cloc"
+# Cross-platform make
+brew "cmake"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Tool for interacting with remote images and registries
+brew "crane"
+# Modern diagram scripting language that turns text to diagrams
+brew "d2"
+# TIFF library and utilities
+brew "libtiff"
+# Tool for exploring each layer in a docker image
+brew "dive"
+# Pack, ship and run any application as a lightweight container
+brew "docker", link: false
+# Bash, Zsh and Fish completion for Docker
+brew "docker-completion"
+# Platform keystore credential helper for Docker
+brew "docker-credential-helper"
+# Command-line tool for DigitalOcean
+brew "doctl"
+# View disk space usage and delete unwanted data, fast
+brew "dua-cli"
+# Run arbitrary commands when files change
+brew "entr"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Library for encoding and decoding .avif files
+brew "libavif"
+# Library for JPEG-2000 image manipulation
+brew "openjpeg"
+# Make creating custom firmwares for ESP32/ESP8266 super easy
+brew "esphome"
+# Modern, maintained replacement for ls
+brew "eza"
+# Collection of reusable C++ library artifacts developed at Facebook
+brew "folly"
+# C++14 implementation of the TLS-1.3 standard
+brew "fizz"
+# Modular, composable client/server abstractions framework
+brew "wangle"
+# Facebook's branch of Apache Thrift, including a new C++ server
+brew "fbthrift"
+# Thrift functions for querying information from a service
+brew "fb303"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# Graphics library to dynamically manipulate images
+brew "gd"
+# Toolkit for image loading and pixel buffer manipulation
+brew "gdk-pixbuf"
+# GitHub command-line tool
+brew "gh"
+# Image processing and image analysis library
+brew "leptonica"
+# Framework for layout and rendering of i18n text
+brew "pango"
+# OCR (Optical Character Recognition) engine
+brew "tesseract"
+# Interpreter for PostScript and PDF
+brew "ghostscript"
+# Distributed revision control system
+brew "git"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# Git extension for versioning large files
+brew "git-lfs"
+# Update multiple git repositories at once
+brew "gitup", link: false
+# Open-source GitLab command-line tool
+brew "glab"
+# Alternative to top/htop
+brew "glances"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Task is a task runner/build tool that aims to be simpler and easier to use
 brew "go-task"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Generate introspection data for GObject libraries
+brew "gobject-introspection"
+# Deliver Go binaries as fast and easily as possible
+brew "goreleaser"
+# Library access to GnuPG
+brew "gpgme"
+# Library to render SVG files using Cairo
+brew "librsvg"
+# Graph visualization software from AT&T and Bell Labs
+brew "graphviz"
+# GNU grep, egrep and fgrep
+brew "grep"
+# Kubernetes package manager
+brew "helm@3"
+# Deploy Kubernetes Helm Charts
+brew "helmfile"
+# Improved top (interactive process viewer)
+brew "htop"
+# User-friendly cURL replacement (command-line HTTP client)
+brew "httpie"
+# ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+brew "libheif"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Update of iperf: measures TCP, UDP, and SCTP bandwidth
+brew "iperf3"
+# Terminal Client for Redis with AutoCompletion and Syntax Highlighting
+brew "iredis"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Little helper to run CNCF's k3s in Docker
+brew "k3d"
+# Modern load testing tool, using Go and JavaScript
+brew "k6"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# CLI for managing Apache Kafka
+brew "kafkactl"
+# Tool that can switch between kubectl contexts easily and create aliases
+brew "kubectx"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
+# Let's Encrypt client and ACME library
+brew "lego"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
+# JIT library for the GNU compiler collection
+brew "libgccjit"
+# Postgres C API library
+brew "libpq"
+# Apache Kafka C/C++ library
+brew "librdkafka"
+# C99 library which implements a VT220 or xterm terminal emulator
+brew "libvterm"
+# Terminal-based visual file manager
+brew "midnight-commander"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# MongoDB Shell to connect, configure, query, and work with your MongoDB database
+brew "mongosh"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Port scanning utility for large networks
+brew "nmap"
+# C library to read whole-slide images (a.k.a. virtual slides)
+brew "openslide"
+# Drop-in replacement for Terraform. Infrastructure as Code Tool
+brew "opentofu"
+# CLI for Postgres with auto-completion and syntax highlighting
+brew "pgcli"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Fast, disk space efficient package manager
+brew "pnpm"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Protocol buffers (Google's data interchange format)
+brew "protobuf"
+# Go support for Google's protocol buffers
+brew "protoc-gen-go"
+# Password generator
+brew "pwgen"
+# Python version management
+brew "pyenv"
+# Pretty-print tabular data in Python
+brew "python-tabulate"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.10"
+# Fast, efficient and secure backup program
+brew "restic"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# CLI proxy to minimize LLM token consumption
+brew "rtk"
+# Safe, concurrent, practical language
+brew "rust"
+# Version control system designed to be a better CVS
+brew "subversion"
+# User interface to the TELNET protocol
+brew "telnet"
+# Terminal multiplexer
+brew "tmux"
+# Lightweight BitTorrent client
+brew "transmission-cli"
+# Command-line unarchiving tools supporting multiple formats
+brew "unar"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Image processing library
+brew "vips"
+# Internet file retriever
+brew "wget"
+# JavaScript package manager
+brew "yarn"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# UNIX shell (command interpreter)
+brew "zsh"
+# This package allows to colorize docker output
+brew "dldash/core/docker-color-output"
+# A kubectl plugin for Kubernetes OpenID Connect authentication
 brew "int128/kubelogin/kubelogin"
+# Bootstrapping and management tool for k0s kubernetes clusters
 brew "k0sproject/tap/k0sctl"
+# Git tools allow you to manage your git repository easily.
 brew "kazhuravlev/git-tools/git-tools"
+# Console client for GL.Inet routers
 brew "kazhuravlev/glinet/glinet"
+# Repo manager allows you to check repo dependencies.
 brew "kazhuravlev/repo-manager/repo-manager"
-brew "kazhuravlev/toolset/toolset"
+# Toolset helps to keep a project-specific tools
+brew "kazhuravlev/toolset/toolset", trusted: true
+# A badass zsh theme with more power than a normal earthling
 brew "sambadevi/powerlevel9k/powerlevel9k"
+# CLI for out-of-band management of Kubernetes nodes created by Talos
+brew "siderolabs/tap/talosctl", trusted: true
+# Password manager that keeps all passwords secure behind one password
 cask "1password"
+# Command-line interface for 1Password
 cask "1password-cli"
+# GPU-accelerated terminal emulator
 cask "alacritty"
+# Application launcher and productivity software
 cask "alfred"
+# Digital signature editor and validator
+cask "autofirma"
+# Cloud gaming service
 cask "boosteroid"
+# OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Server and cloud storage browser
 cask "cyberduck"
+# App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Web browser
 cask "firefox"
 cask "font-fira-code"
 cask "font-fira-code-nerd-font"
@@ -150,25 +302,51 @@ cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-meslo-lg-nerd-font"
 cask "font-source-code-pro"
+# Git interface focused on visual interaction
 cask "gitup-app"
+# Go (golang) IDE
 cask "goland"
+# Web browser
 cask "google-chrome"
+# Speech to text application
 cask "handy"
+# File archiver
 cask "keka"
+# Free cross-platform office suite, fresh version
 cask "libreoffice"
+# Host-based application firewall
+cask "little-snitch"
+# Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
+# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# IDE for professional Python development
 cask "pycharm"
+# Music streaming service
 cask "spotify"
+# Video game digital distribution service
+cask "steam"
+# Text editor for code, markup and prose
 cask "sublime-text"
+# Mesh VPN based on WireGuard
 cask "tailscale-app"
+# Messaging app with a focus on speed and security
 cask "telegram"
+# To-do & task list manager
 cask "ticktick"
+# Open-source BitTorrent client
 cask "transmission"
+# Virtual machines UI using QEMU
 cask "utm"
+# Application launcher and command palette
 cask "vicinae"
+# Multimedia player
 cask "vlc"
+# JavaScript IDE
 cask "webstorm"
+# Administration tool for MikroTik RouterOS
+cask "winbox"
+# Multiplayer code editor
 cask "zed"
 go "golang.org/x/perf/cmd/benchstat"
 go "github.com/go-delve/delve/cmd/dlv"
