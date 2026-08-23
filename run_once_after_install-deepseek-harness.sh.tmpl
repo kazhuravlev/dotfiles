@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! command -v npm >/dev/null 2>&1; then
+    echo ">>> DeepSeek Harness requires Node.js/npm, but npm was not found" >&2
+    exit 1
+fi
+
+echo ">>> Installing DeepSeek Harness..."
+npm install --global @deepseek-ai/dsh
+{{ end -}}

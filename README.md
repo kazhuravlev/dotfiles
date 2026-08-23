@@ -95,6 +95,12 @@ or configuration; only `op://` references are committed.
 
 Edit `.chezmoi.toml.tmpl` to customize the list of packages to install.
 
+DeepSeek Harness is installed automatically on macOS; launch it with:
+
+```shell
+npx @deepseek-ai/dsh web
+```
+
 ## Maintenance
 
 ### Update dotfiles
@@ -132,4 +138,3 @@ chezmoi re-add ~/.config/brew/brewfile
 ## To Do
 
 - Import useful configurations from https://github.com/mathiasbynens/dotfiles/blob/main/.macos
-
