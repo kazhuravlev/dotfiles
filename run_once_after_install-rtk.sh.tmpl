@@ -1,0 +1,32 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# `brew bundle` normally installs RTK. Keep this fallback so this new run_once
+# script also works on machines where the older Homebrew script already ran.
+if ! command -v rtk >/dev/null 2>&1; then
+    if command -v brew >/dev/null 2>&1; then
+        brew_bin="$(command -v brew)"
+    elif [ -x /opt/homebrew/bin/brew ]; then
+        brew_bin=/opt/homebrew/bin/brew
+    elif [ -x /usr/local/bin/brew ]; then
+        brew_bin=/usr/local/bin/brew
+    else
+        echo ">>> RTK requires Homebrew, but brew was not found" >&2
+        exit 1
+    fi
+
+    eval "$("$brew_bin" shellenv)"
+    echo ">>> Installing RTK..."
+    brew install rtk
+fi
+
+echo ">>> Disabling RTK telemetry..."
+export RTK_TELEMETRY_DISABLED=1
+rtk telemetry disable
+
+echo ">>> Initializing RTK for Codex..."
+rtk init -g --codex
+
+{{ end -}}

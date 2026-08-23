@@ -10,10 +10,21 @@ if ! command -v brew &> /dev/null; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-if ! command -v brew >/dev/null 2>&1; then
-  echo "brew not installed, skip"
-  exit 0
+# The installer does not update PATH in the current process. Resolve the
+# standard macOS locations so the first chezmoi apply can continue straight
+# into `brew bundle` on both Apple Silicon and Intel Macs.
+if command -v brew >/dev/null 2>&1; then
+    brew_bin="$(command -v brew)"
+elif [ -x /opt/homebrew/bin/brew ]; then
+    brew_bin=/opt/homebrew/bin/brew
+elif [ -x /usr/local/bin/brew ]; then
+    brew_bin=/usr/local/bin/brew
+else
+    echo ">>> Homebrew installation failed" >&2
+    exit 1
 fi
+
+eval "$("$brew_bin" shellenv)"
 
 echo ">>> Applying Brewfile"
 brew bundle --file="$HOME/.config/brew/brewfile" --no-upgrade
@@ -41,4 +52,3 @@ if [ ! -d "$HOME/.emacs.d" ]; then
 fi
 
 {{ end -}}
-
