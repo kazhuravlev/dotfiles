@@ -26,6 +26,26 @@ fi
 
 eval "$("$brew_bin" shellenv)"
 
+# Migrate away from retired third-party protobuf taps before Brewfile
+# resolution. `--force` removes their installed formulae; `buf` is then
+# reinstalled from Homebrew Core by the Brewfile, while protolint stays removed.
+for retired_tap in bufbuild/buf yoheimuta/protolint metalbear-co/mirrord nats-io/nats-tools go-task/tap; do
+    if brew tap | grep -Fxq "$retired_tap"; then
+        echo ">>> Removing retired tap $retired_tap..."
+        brew untap --force "$retired_tap"
+    fi
+done
+
+# These formulae are intentionally installed from third-party taps. Homebrew
+# requires explicit trust before it will resolve them.
+for trusted_tap in dldash/core int128/kubelogin k0sproject/tap kazhuravlev/git-tools kazhuravlev/glinet kazhuravlev/repo-manager kazhuravlev/toolset sambadevi/powerlevel9k; do
+    if ! brew tap | grep -Fxq "$trusted_tap"; then
+        echo ">>> Tapping $trusted_tap..."
+        brew tap "$trusted_tap"
+    fi
+    brew trust --tap "$trusted_tap"
+done
+
 echo ">>> Applying Brewfile"
 brew bundle --file="$HOME/.config/brew/brewfile" --no-upgrade
 
