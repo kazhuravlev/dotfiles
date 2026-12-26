@@ -48,7 +48,6 @@ set -gx CPPFLAGS "-I$brew_prefix/opt/openssl/include"
 
 # Application Configuration
 set -gx AIRFLOW_HOME ~/.config/airflow
-set -gx TERM xterm-256color
 
 # Fish Configuration
 set -g fish_color_autosuggestion 666
@@ -313,7 +312,6 @@ function rbackup --description "Restic backup with tags and Backblaze S3 mirror"
     ~/Documents \
     ~/Downloads \
     ~/p \
-    ~/.alacritty.toml \
     ~/.bash_history \
     ~/.bashrc \
     ~/.claude.json \

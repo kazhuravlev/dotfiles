@@ -47,7 +47,7 @@ chezmoi apply
 - `.config/fish/` - Fish shell configuration
 - `.gitconfig` - Git configuration
 - `.tmux.conf` - Tmux configuration
-- `.alacritty.toml` - Alacritty terminal configuration
+- `.config/ghostty/config.ghostty` - Ghostty terminal configuration
 - `.config/nvim/` - Neovim configuration
 - `.doom.d/` - Doom Emacs configuration
 - `.config/karabiner/` - Karabiner keyboard remapping
@@ -69,7 +69,7 @@ chezmoi apply
 
 ### Terminal
 
-- **Alacritty**: GPU-accelerated terminal with Gruvbox theme
+- **Ghostty**: GPU-accelerated terminal with Gruvbox theme
 - **Tmux integration**: Automatic tmux session on terminal launch
 
 ### macOS Specific
