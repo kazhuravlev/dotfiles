@@ -15,6 +15,7 @@ tap "railwaycat/emacsmacport"
 tap "sambadevi/powerlevel9k", trusted: true
 tap "siderolabs/tap"
 tap "txn2/tap"
+tap "updatecli/updatecli"
 # Simple, modern, secure file encryption
 brew "age"
 # Zstandard is a real-time compression algorithm
@@ -35,6 +36,8 @@ brew "argocd"
 brew "aws-iam-authenticator"
 # Official Amazon AWS command-line interface
 brew "awscli"
+# B2 Cloud Storage Command-Line Tools
+brew "b2-tools"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Collection of portable C++ source libraries
@@ -59,6 +62,8 @@ brew "crane"
 brew "d2"
 # TIFF library and utilities
 brew "libtiff"
+# USB programmer
+brew "dfu-util"
 # Tool for exploring each layer in a docker image
 brew "dive"
 # Pack, ship and run any application as a lightweight container
@@ -73,6 +78,8 @@ brew "doctl"
 brew "dua-cli"
 # Run arbitrary commands when files change
 brew "entr"
+# Serial flasher utility for Espressif SoCs and modules based on esptool.py
+brew "espflash"
 # OpenType text shaping engine
 brew "harfbuzz"
 # Library for encoding and decoding .avif files
@@ -122,7 +129,7 @@ brew "git-filter-repo"
 # Git extension for versioning large files
 brew "git-lfs"
 # Update multiple git repositories at once
-brew "gitup", link: false
+brew "gitup"
 # Open-source GitLab command-line tool
 brew "glab"
 # Alternative to top/htop
@@ -163,6 +170,8 @@ brew "imagemagick"
 brew "iperf3"
 # Terminal Client for Redis with AutoCompletion and Syntax Highlighting
 brew "iredis"
+# Dex to Java decompiler
+brew "jadx"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Little helper to run CNCF's k3s in Docker
@@ -191,14 +200,24 @@ brew "librdkafka"
 brew "libvterm"
 # Terminal-based visual file manager
 brew "midnight-commander"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
+# Deep clean and optimize your Mac
+brew "mole"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # MongoDB Shell to connect, configure, query, and work with your MongoDB database
 brew "mongosh"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Small build system for use with gyp or CMake
+brew "ninja"
 # Port scanning utility for large networks
 brew "nmap"
+# Create, run, and share large language models (LLMs)
+brew "ollama", restart_service: :changed
+# Development kit for the Java programming language
+brew "openjdk@17"
 # C library to read whole-slide images (a.k.a. virtual slides)
 brew "openslide"
 # Drop-in replacement for Terraform. Infrastructure as Code Tool
@@ -227,10 +246,8 @@ brew "python@3.10"
 brew "restic"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
-# Safe, concurrent, practical language
-brew "rust"
+# Rust toolchain installer
+brew "rustup"
 # Version control system designed to be a better CVS
 brew "subversion"
 # User interface to the TELNET protocol
@@ -247,6 +264,12 @@ brew "uv"
 brew "vips"
 # Internet file retriever
 brew "wget"
+# Tools for the WireGuard secure network tunnel
+brew "wireguard-tools"
+# CLI for Git worktree management, designed for parallel AI agent workflows
+brew "worktrunk"
+# CLI tool for Cloudflare Workers
+brew "wrangler"
 # JavaScript package manager
 brew "yarn"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
@@ -275,33 +298,46 @@ brew "kazhuravlev/toolset/toolset", trusted: true
 brew "sambadevi/powerlevel9k/powerlevel9k"
 # CLI for out-of-band management of Kubernetes nodes created by Talos
 brew "siderolabs/tap/talosctl", trusted: true
+# A declarative update policy engine.
+brew "updatecli/updatecli/updatecli", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# GPU-accelerated terminal emulator
-cask "alacritty"
 # Application launcher and productivity software
 cask "alfred"
+# Command-line tools for building and debugging Android apps
+cask "android-commandlinetools"
+# Tools for building Android applications
+cask "android-studio"
+# Electronics prototyping platform
+cask "arduino-ide"
 # Digital signature editor and validator
 cask "autofirma"
 # Cloud gaming service
 cask "boosteroid"
+# Terminal-based AI coding assistant
+cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# Server and cloud storage browser
-cask "cyberduck"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
-# Web browser
-cask "firefox"
+# Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Humanist sans serif typeface for Latin, Greek and Cyrillic
 cask "font-fira-sans"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Monospaced Adobe typeface designed for coding
 cask "font-source-code-pro"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
 # Git interface focused on visual interaction
 cask "gitup-app"
 # Go (golang) IDE
@@ -312,20 +348,18 @@ cask "google-chrome"
 cask "handy"
 # File archiver
 cask "keka"
-# Free cross-platform office suite, fresh version
-cask "libreoffice"
+# Electronics design automation suite
+cask "kicad"
 # Host-based application firewall
 cask "little-snitch"
-# Reverse proxy, secure introspectable tunnels to localhost
-cask "ngrok"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# IDE for professional Python development
-cask "pycharm"
 # Music streaming service
 cask "spotify"
 # Video game digital distribution service
 cask "steam"
+# Git client
+cask "sublime-merge"
 # Text editor for code, markup and prose
 cask "sublime-text"
 # Mesh VPN based on WireGuard
@@ -336,18 +370,10 @@ cask "telegram"
 cask "ticktick"
 # Open-source BitTorrent client
 cask "transmission"
-# Virtual machines UI using QEMU
-cask "utm"
 # Application launcher and command palette
 cask "vicinae"
-# Multimedia player
-cask "vlc"
-# JavaScript IDE
-cask "webstorm"
 # Administration tool for MikroTik RouterOS
 cask "winbox"
-# Multiplayer code editor
-cask "zed"
 go "golang.org/x/perf/cmd/benchstat"
 go "github.com/go-delve/delve/cmd/dlv"
 go "github.com/jessfraz/dockfmt"
@@ -382,3 +408,4 @@ go "github.com/a-h/templ/cmd/templ"
 go "github.com/anacrolix/torrent/cmd/torrent"
 go "github.com/leonelquinteros/gotext/cli/xgotext"
 go "go.k6.io/xk6/cmd/xk6"
+npm "@deepseek-ai/dsh"
