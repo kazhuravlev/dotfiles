@@ -30,5 +30,18 @@
    "launcher_window": {
       "rounding": 10,
       "material": "liquid_glass"
+   },
+   "favorites": [
+      "applications:com.1password.1password",
+      "clipboard:history"
+   ],
+   "providers": {
+      "applications": {
+         "entrypoints": {
+            "com.1password.1password": {
+               "alias": "pass"
+            }
+         }
+      }
    }
 }
