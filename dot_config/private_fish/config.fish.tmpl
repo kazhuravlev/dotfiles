@@ -28,7 +28,6 @@ set -gx VISUAL nvim
 set -gx HOMEBREW_GITHUB_API_TOKEN {{ onepasswordRead "op://Dotfiles/chezmoi-secrets/HOMEBREW_GITHUB_API_TOKEN" | quote }}
 set -gx GOPRIVATE {{ onepasswordRead "op://Dotfiles/chezmoi-secrets/GOPRIVATE" | quote }}
 set -gx OS_OUTPUT_GOPATH 1
-set -gx GITHUB_TOKEN {{ onepasswordRead "op://Dotfiles/chezmoi-secrets/GITHUB_TOKEN" | quote }}
 set sock (ssh -G github.com | sed -n 's/^identityagent //p')
 if test -S "$sock"
     set -gx SSH_AUTH_SOCK "$sock"
@@ -178,6 +177,10 @@ function backup
     cp -r $argv[1] $argv[1].backup.(date +%Y%m%d-%H%M%S)
 end
 
+function __op_field --argument-names label item_json
+    echo $item_json | jq -er --arg l "$label" '.fields[] | select(.label==$l) | .value'
+end
+
 # Custom Greeting
 function fish_greeting
     if not set -q fish_greeting
@@ -203,11 +206,6 @@ end
 function r --wraps restic --description "restic (B2 S3) with secrets from 1Password"
     set -l item (op item get "chezmoi-secrets" --vault Dotfiles --format json | string collect)
 
-    # helper: extract field by label from the fetched item
-    function __op_field --argument-names label item_json
-        echo $item_json | jq -er --arg l "$label" '.fields[] | select(.label==$l) | .value'
-    end
-
     set -lx RESTIC_REPOSITORY          (__op_field "RESTIC_REPO"                 $item)
     set -lx RESTIC_PASSWORD            (__op_field "RESTIC_ENCRYPTION_PASSWORD"  $item)
     set -lx AWS_ACCESS_KEY_ID          (__op_field "RESTIC_ACCESS_KEY"           $item)
@@ -220,7 +218,78 @@ function r --wraps restic --description "restic (B2 S3) with secrets from 1Passw
     command restic --option s3.bucket-lookup=path $argv
 end
 
-function rbackup --description "Restic backup with tags"
+# Required mirror fields in the chezmoi-secrets item:
+# BACKBLAZE_S3_REPO, BACKBLAZE_S3_ENDPOINT, BACKBLAZE_S3_ACCESS_KEY,
+# BACKBLAZE_S3_SECRET_KEY, and BACKBLAZE_S3_REGION.
+function __rbackup_s3_mirror --description "Mirror the Restic S3 repository to Backblaze S3"
+    if not command -q rclone
+        echo "rbackup: rclone is required for S3 mirroring; install it with brew bundle" >&2
+        return 127
+    end
+
+    set -l item (op item get "chezmoi-secrets" --vault Dotfiles --format json | string collect)
+    if test $status -ne 0
+        echo "rbackup: could not read the chezmoi-secrets item from 1Password" >&2
+        return 1
+    end
+
+    set -l required_fields \
+        RESTIC_REPO \
+        RESTIC_S3_ENDPOINT \
+        RESTIC_ACCESS_KEY \
+        RESTIC_SECRET_KEY \
+        RESTIC_S3_REGION \
+        BACKBLAZE_S3_REPO \
+        BACKBLAZE_S3_ENDPOINT \
+        BACKBLAZE_S3_ACCESS_KEY \
+        BACKBLAZE_S3_SECRET_KEY \
+        BACKBLAZE_S3_REGION
+    for field in $required_fields
+        if not __op_field $field $item >/dev/null
+            echo "rbackup: missing 1Password field '$field'" >&2
+            return 1
+        end
+    end
+
+    set -l source_repo (__op_field "RESTIC_REPO" $item)
+    set -l source_endpoint (__op_field "RESTIC_S3_ENDPOINT" $item)
+    set -l source_access_key (__op_field "RESTIC_ACCESS_KEY" $item)
+    set -l source_secret_key (__op_field "RESTIC_SECRET_KEY" $item)
+    set -l source_region (__op_field "RESTIC_S3_REGION" $item)
+    set -l destination_repo (__op_field "BACKBLAZE_S3_REPO" $item)
+    set -l destination_endpoint (__op_field "BACKBLAZE_S3_ENDPOINT" $item)
+    set -l destination_access_key (__op_field "BACKBLAZE_S3_ACCESS_KEY" $item)
+    set -l destination_secret_key (__op_field "BACKBLAZE_S3_SECRET_KEY" $item)
+    set -l destination_region (__op_field "BACKBLAZE_S3_REGION" $item)
+
+    set -l source_path (string replace --regex '^s3:(https?://)?[^/]*/' '' "$source_repo")
+    set -l destination_path (string replace --regex '^s3:(https?://)?[^/]*/' '' "$destination_repo")
+    if test "$source_path" = "$source_repo"; or test "$destination_path" = "$destination_repo"
+        echo "rbackup: RESTIC_REPO and BACKBLAZE_S3_REPO must use s3:https://endpoint/bucket[/prefix]" >&2
+        return 1
+    end
+
+    set -lx RCLONE_CONFIG_SOURCE_TYPE s3
+    set -lx RCLONE_CONFIG_SOURCE_PROVIDER Other
+    set -lx RCLONE_CONFIG_SOURCE_ACCESS_KEY_ID $source_access_key
+    set -lx RCLONE_CONFIG_SOURCE_SECRET_ACCESS_KEY $source_secret_key
+    set -lx RCLONE_CONFIG_SOURCE_ENDPOINT $source_endpoint
+    set -lx RCLONE_CONFIG_SOURCE_REGION $source_region
+    set -lx RCLONE_CONFIG_DESTINATION_TYPE s3
+    set -lx RCLONE_CONFIG_DESTINATION_PROVIDER Other
+    set -lx RCLONE_CONFIG_DESTINATION_ACCESS_KEY_ID $destination_access_key
+    set -lx RCLONE_CONFIG_DESTINATION_SECRET_ACCESS_KEY $destination_secret_key
+    set -lx RCLONE_CONFIG_DESTINATION_ENDPOINT $destination_endpoint
+    set -lx RCLONE_CONFIG_DESTINATION_REGION $destination_region
+
+    echo "rbackup: mirroring Restic repository to Backblaze S3"
+    command rclone sync \
+        "SOURCE:$source_path" \
+        "DESTINATION:$destination_path" \
+        --s3-no-check-bucket
+end
+
+function rbackup --description "Restic backup with tags and Backblaze S3 mirror"
   set -l host (hostname -s)
   # TODO: add exclude file and backup entire ~ directory
   r backup \
@@ -295,4 +364,7 @@ function rbackup --description "Restic backup with tags"
     --exclude-caches \
     --tag macos \
     --tag $host
+  or return $status
+
+  __rbackup_s3_mirror
 end
